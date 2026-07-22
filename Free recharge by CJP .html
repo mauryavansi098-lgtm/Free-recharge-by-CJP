@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Recharge by CJP | Cockroach Janta Party</title>
+    <!-- Google Fonts for Premium Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === BASE STYLES & VARIABLES === */
+        :root {
+            --primary: #ff5e62;
+            --secondary: #ff9966;
+            --dark: #2d3436;
+            --light: #f9f9f9;
+            --success: #00b894;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* === SCROLL ANIMATION CLASSES === */
+        .hidden-anim {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .show-anim {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* === NAVBAR === */
+        nav {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.6rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-invite {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: white !important;
+            padding: 8px 18px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(255, 94, 98, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        /* === AD BANNER PLACEHOLDERS === */
+        .ad-container {
+            width: 90%;
+            max-width: 728px;
+            min-height: 90px;
+            margin: 25px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* === HERO SLIDER === */
+        .slider-container {
+            position: relative;
+            width: 95%;
+            max-width: 1000px;
+            aspect-ratio: 16 / 9;
+            height: auto; 
+            margin: 20px auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            background: var(--dark);
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transform: scale(1.05);
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 2%;
+            color: white;
+        }
+
+        .slide-bg-1 {
+            background: radial-gradient(circle at top right, #4a00e0, #8e2de2, #ff007f);
+        }
+        
+        .slide-bg-2 {
+            background: linear-gradient(135deg, #f12711 0%, #f5af19 100%);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .slide-content h2 {
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            margin-bottom: 2%;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            font-weight: 800;
+        }
+
+        .image-wrapper {
+            display: flex;
+            gap: clamp(10px, 3vw, 30px);
+            justify-content: center;
+            margin: 2% 0;
+        }
+
+        .placeholder-image {
+            width: clamp(60px, 12vw, 130px);
+            height: clamp(60px, 12vw, 130px);
+            background: #fff;
+            border-radius: 50%;
+            object-fit: cover;
+            border: clamp(2px, 0.5vw, 4px) solid #fff;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .placeholder-image:hover {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        /* === LIVE TIME BADGE === */
+        .live-time-badge {
+            background: #fff3cd;
+            color: #856404;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1rem;
+            width: max-content;
+            margin: 30px auto -20px auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 10;
+            position: relative;
+            border: 1px solid #ffeeba;
+        }
+        .blinking-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #dc3545;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        /* === MAIN CONTENT & FORM === */
+        .container {
+            width: 95%;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        h2.section-title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--dark);
+            position: relative;
+            font-weight: 800;
+        }
+        
+        h2.section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            margin: 10px auto 0;
+            border-radius: 3px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input[type="tel"], select, input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+            background: #f8fafc;
+        }
+
+        input[type="tel"]:focus, select:focus, input[type="text"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 94, 98, 0.15);
+            background: #fff;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 94, 98, 0.4);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 94, 98, 0.6);
+        }
+
+        /* === WHATSAPP SHARE SECTION === */
+        #share-section {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 35px;
+            background: #eee;
+            border-radius: 20px;
+            margin: 25px 0;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: 800;
+            color: #333;
+            z-index: 2;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            padding: 16px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-whatsapp:hover {
+            transform: scale(1.08) translateY(-3px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        /* === SEO ARTICLES === */
+        .seo-box {
+            width: 95%;
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .seo-box:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Hindi SEO */
+        .seo-hindi {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+            border-left: 8px solid var(--primary);
+            font-family: 'Mukta', 'Poppins', sans-serif;
+        }
+
+        /* English SEO */
+        .seo-english {
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            border-left: 8px solid var(--dark);
+        }
+
+        .seo-box h2 {
+            text-align: center;
+            color: var(--dark);
+            font-weight: 800;
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+        }
+
+        .seo-box h3 {
+            margin-top: 30px;
+            color: #2c3e50;
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .seo-hindi h3::before { content: '✦'; color: var(--secondary); }
+        .seo-english h3::before { content: '🔹'; color: var(--primary); }
+
+        .seo-box p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #475569;
+            font-size: 1.1rem;
+        }
+
+        /* === LIVE COMMENTS SECTION === */
+        .comments-container {
+            width: 95%;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            font-family: 'Mukta', 'Poppins', sans-serif;
+        }
+
+        .comments-header {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 25px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .add-comment {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .btn-comment {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-comment:hover {
+            background: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .comment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 15px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f1f5f9;
+            animation: slideInLeft 0.5s ease-out;
+        }
+
+        .comment-item:last-child {
+            border-bottom: none;
+        }
+
+        .comment-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .comment-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .comment-time {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            font-weight: normal;
+        }
+
+        .comment-content p {
+            font-size: 1rem;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        /* === FOOTER === */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            nav { flex-direction: column; gap: 15px; padding: 15px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; gap: 10px; }
+            .live-time-badge { font-size: 0.9rem; }
+            .seo-box h2 { font-size: 1.8rem; }
+            .comments-header { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body id="home">
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="logo" onclick="window.scrollTo(0,0)">CJP Recharge</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="https://t.me/freerechargebycjp" target="_blank">Contact Us 🚀</a>
+            <a href="#" class="btn-invite" onclick="shareWebsite(event)">Invite & Earn</a>
+        </div>
+    </nav>
+
+    <!-- TOP ADSENSE PLACEHOLDER -->
+    <div class="ad-container hidden-anim"></div>
+
+    <!-- HERO SLIDER -->
+    <div class="slider-container hidden-anim">
+        <div class="slide slide-bg-1 active">
+            <div class="slide-content">
+                <h2>CJP Mega Free Recharge!</h2>
+                <div class="image-wrapper">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/5/50/Reliance_Jio_Logo_%28October_2015%29.svg" alt="Jio" class="placeholder-image" style="background: white; padding: 10px;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/Mukesh_Ambani.jpg" alt="Mukesh Ambani" class="placeholder-image">
+                </div>
+                <p>Enjoy blazing fast data and unlimited calls absolutely FREE.</p>
+            </div>
+        </div>
+        <div class="slide slide-bg-2">
+            <div class="slide-content">
+                <h2>Unlimited Calling & 2GB/Day</h2>
+                <p style="margin-top: 15px;">For Jio, Airtel, Vi, & BSNL Networks</p>
+                <div style="margin-top: 15px; display: inline-block; background: rgba(0,0,0,0.2); padding: 10px 20px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.4);">
+                    <h3 style="font-size: clamp(1.2rem, 3vw, 2rem); margin: 0;">Valid for 84 Days!</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIVE TIME BADGE -->
+    <div class="live-time-badge hidden-anim">
+        <div class="blinking-dot"></div>
+        <span id="clock">Loading...</span>
+    </div>
+
+    <!-- MAIN FORM SECTION -->
+    <div class="container hidden-anim" id="form-container">
+        <div id="form-section">
+            <h2 class="section-title">Claim Your Recharge</h2>
+            <form id="recharge-form">
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" required>
+                </div>
+                <div class="form-group">
+                    <label for="state">Select Your State</label>
+                    <select id="state" required>
+                        <option value="" disabled selected>Select State...</option>
+                        <option value="AP">Andhra Pradesh</option>
+                        <option value="MH">Maharashtra</option>
+                        <option value="UP">Uttar Pradesh</option>
+                        <option value="DL">Delhi</option>
+                        <option value="BR">Bihar</option>
+                        <option value="GJ">Gujarat</option>
+                        <option value="OT">Other States</option>
+                    </select>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="agree" required>
+                    <label for="agree" style="margin: 0; font-size: 0.95rem;">I agree to get free recharge and accept the terms.</label>
+                </div>
+                <button type="submit" class="btn-submit">Submit Details</button>
+            </form>
+        </div>
+
+        <div id="share-section">
+            <h2 class="section-title">Final Step! 🚀</h2>
+            <p>Share this offer with 5 friends or groups on WhatsApp to unlock your free recharge.</p>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-fill"></div>
+                <div class="progress-text" id="progress-text">0%</div>
+            </div>
+
+            <button class="btn-whatsapp" id="btn-share" onclick="handleWhatsAppShare()">
+                Share on WhatsApp 📱
+            </button>
+
+            <div id="success-msg" style="display: none; background: #d4edda; padding: 20px; border-radius: 10px; margin-top: 20px; border: 1px solid #c3e6cb;">
+                <h3 style="color: #155724;">🎉 Success! Recharge Claimed!</h3>
+                <p style="color: #155724;">Your request is in the queue. It may take 5 to 10 minutes for the recharge to reflect on your number. Enjoy your free data!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MIDDLE ADSENSE PLACEHOLDER -->
+    <div class="ad-container hidden-anim"></div>
+
+    <!-- HINDI SEO SECTION -->
+    <section class="seo-box seo-hindi hidden-anim">
+        <h2>मुफ्त मोबाइल रिचार्ज (पूरी जानकारी)</h2>
+        
+        <h3>डिजिटल क्रांति का हिस्सा बनें</h3>
+        <p>आज के डिजिटल युग में हाई-स्पीड इंटरनेट और कॉलिंग हर किसी की बुनियादी जरूरत बन गई है। कॉकरोच जनता पार्टी (CJP) का यह विशेष ऑफर इसी दिशा में एक बड़ा कदम है। हमारा उद्देश्य है कि भारत का हर नागरिक बिना किसी आर्थिक चिंता के 5G नेटवर्क और डिजिटल सेवाओं का पूरा आनंद ले सके।</p>
+
+        <h3>इस प्रमोशनल पैक के क्या फायदे हैं?</h3>
+        <p>इस खास योजना के तहत, सभी योग्य उपयोगकर्ताओं को Jio, Airtel, Vi या BSNL जैसे प्रमुख नेटवर्क्स पर 84 दिनों की वैधता वाला पैक मिलता है। इसमें आपको <b>2GB/Day हाई-स्पीड डेटा</b> और भारत भर में किसी भी नेटवर्क पर <b>अनलिमिटेड मुफ्त कॉलिंग</b> की सुविधा प्रदान की जाती है।</p>
+
+        <h3>शेयरिंग (WhatsApp Share) क्यों जरूरी है?</h3>
+        <p>यह एक कम्युनिटी-आधारित प्रोग्राम है। इस शानदार ऑफर को सफलतापूर्वक एक्टिवेट करने के लिए आपको इसे अपने कम से कम 5 दोस्तों या व्हाट्सएप ग्रुप्स में शेयर करना अनिवार्य है। जब आप इस योजना को शेयर करते हैं, तो हमारे नेटवर्क की पहुंच बढ़ती है।</p>
+        
+        <h3>सुरक्षा और प्राइवेसी</h3>
+        <p>हमारे पोर्टल पर आपकी निजी जानकारी पूरी तरह से सुरक्षित है। हम आपके द्वारा दिए गए डेटा का उपयोग केवल रिचार्ज वेरिफिकेशन प्रोसेस के लिए करते हैं। यह वेबसाइट आधुनिक तकनीक और एन्क्रिप्शन से सुरक्षित है।</p>
+    </section>
+
+    <!-- ENGLISH SEO SECTION -->
+    <section class="seo-box seo-english hidden-anim">
+        <h2>Free Mobile Recharge (Full Details)</h2>
+        
+        <h3>Be a Part of the Digital Revolution</h3>
+        <p>In today's digital era, high-speed internet and seamless calling have become basic necessities. This special offer by the Cockroach Janta Party (CJP) is a huge step in this direction. Our mission is to ensure every citizen can enjoy 5G networks and digital services without financial worry.</p>
+
+        <h3>Benefits of this Promotional Pack</h3>
+        <p>Under this exclusive scheme, all eligible users will receive a plan with 84 days of validity across major networks like Jio, Airtel, Vi, or BSNL. The package includes <b>2GB/Day high-speed data</b> and <b>unlimited free voice calling</b> to any network across India.</p>
+
+        <h3>Why is WhatsApp Sharing Mandatory?</h3>
+        <p>This operates as a community-driven program. To successfully activate this incredible offer, it is required to share it with at least 5 friends or WhatsApp groups. Sharing helps expand our network reach, allowing us to negotiate better offers with telecom providers in the future.</p>
+        
+        <h3>Security and Privacy</h3>
+        <p>Your personal information is completely secure on our portal. We strictly use your provided data solely for the recharge verification process. This website is secured with modern technology and encryption to give you a safe and reliable experience.</p>
+    </section>
+
+    <!-- LIVE COMMENTS SECTION -->
+    <div class="comments-container hidden-anim">
+        <div class="comments-header">
+            💬 Live Comments (<span id="comment-count">1,248</span>)
+        </div>
+        
+        <div class="add-comment">
+            <input type="text" id="user-comment" placeholder="Write a comment..." required>
+            <button class="btn-comment" onclick="postUserComment()">Post</button>
+        </div>
+
+        <div class="comment-list" id="comment-list">
+            <!-- Comments will be injected here via JavaScript to keep timestamps accurate -->
+        </div>
+    </div>
+
+    <!-- BOTTOM ADSENSE PLACEHOLDER -->
+    <div class="ad-container hidden-anim"></div>
+
+    <!-- FOOTER -->
+    <footer class="hidden-anim">
+        <h2>Cockroach Janta Party (CJP)</h2>
+        <p style="margin-top: 10px; font-size: 0.9rem; color: #bbb;">
+            © 2026 CJP Free Recharge Portal. Parody website.<br>
+            Join our <a href="https://t.me/freerechargebycjp" style="color: var(--secondary);">Telegram Channel</a>.
+        </p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. Live Time Logic (IST)
+        function updateClock() {
+            const now = new Date();
+            const options = { 
+                timeZone: 'Asia/Kolkata', 
+                weekday: 'short', 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric', 
+                hour: '2-digit', 
+                minute: '2-digit', 
+                second: '2-digit' 
+            };
+            document.getElementById('clock').innerText = now.toLocaleString('en-IN', options);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // 2. Scroll Animation Observer
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show-anim');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.hidden-anim').forEach((el) => observer.observe(el));
+
+        // 3. Slider Logic
+        const slides = document.querySelectorAll('.slide');
+        let currentSlide = 0;
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }, 4000);
+
+        // 4. Form Submission & WhatsApp Logic
+        const form = document.getElementById('recharge-form');
+        const formSection = document.getElementById('form-section');
+        const shareSection = document.getElementById('share-section');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            formSection.style.display = 'none';
+            shareSection.style.display = 'block';
+        });
+
+        let shareCount = 0;
+        const requiredShares = 5;
+
+        function handleWhatsAppShare() {
+            if (shareCount < requiredShares) {
+                shareCount++;
+                let percentage = (shareCount / requiredShares) * 100;
+                
+                document.getElementById('progress-fill').style.width = percentage + '%';
+                document.getElementById('progress-text').innerText = percentage + '%';
+
+                if (shareCount >= requiredShares) {
+                    document.getElementById('btn-share').style.display = 'none';
+                    document.getElementById('success-msg').style.display = 'block';
+                }
+
+                const currentURL = encodeURIComponent(window.location.href);
+                const shareText = encodeURIComponent("🚨 I just claimed my FREE 84-Days Mobile Recharge! Get yours now: ");
+                window.open(`whatsapp://send?text=${shareText}${currentURL}`, '_blank');
+            }
+        }
+
+        // 5. Dynamic Live Comments Logic
+        const commentList = document.getElementById('comment-list');
+        const timeNow = Date.now();
+        
+        // Initial Fake Comments (Calculated dynamically relative to load time)
+        const initialComments = [
+            { name: "Rahul Kumar", text: "Mujhe 2 phone me free me recharge mil gaya, kya mast offer hai bhai! 😍", color: "#ff7675", ageMins: 0 },
+            { name: "Aman Singh", text: "Bhai sach me mujhe 84 days ka free recharge mil gaya! Thanks CJP!", color: "#e84393", ageMins: 1 },
+            { name: "John D.", text: "Wow! This actually works. Just received the 2GB/day plan on my Jio number. Unbelievable! 🔥", color: "#0984e3", ageMins: 4 },
+            { name: "Vikash", text: "Mera aur mere papa dono ka Airtel number pe recharge ho gaya. Sabko WhatsApp pe share karo guys jaldi se.", color: "#00b894", ageMins: 11 },
+            { name: "Sneha", text: "Best website ever! I completed the WhatsApp share task and got my recharge in just 5 mins.", color: "#fdcb6e", ageMins: 16 },
+            { name: "Pooja", text: "Fake lag raha tha pehle, par abhi message aaya recharge success ka! Thank you so much 🙏", color: "#e17055", ageMins: 22 }
+        ];
+
+        // Create HTML for a comment
+        function createCommentHTML(name, text, color, timestamp) {
+            const letter = name.charAt(0).toUpperCase();
+            return `
+                <div class="comment-item">
+                    <div class="comment-avatar" style="background: ${color};">${letter}</div>
+                    <div class="comment-content">
+                        <h4>${name} <span class="comment-time" data-time="${timestamp}">Just now</span></h4>
+                        <p>${text}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Load initial comments
+        initialComments.forEach(c => {
+            const commentTime = timeNow - (c.ageMins * 60000);
+            commentList.insertAdjacentHTML('beforeend', createCommentHTML(c.name, c.text, c.color, commentTime));
+        });
+
+        // Function to update times like "Just now", "1 min ago"
+        function updateCommentTimes() {
+            const timeSpans = document.querySelectorAll('.comment-time');
+            const currentTime = Date.now();
+            
+            timeSpans.forEach(span => {
+                const timestamp = parseInt(span.getAttribute('data-time'));
+                const diffMins = Math.floor((currentTime - timestamp) / 60000);
+                
+                if (diffMins < 1) {
+                    span.innerText = "Just now";
+                } else if (diffMins === 1) {
+                    span.innerText = "1 min ago";
+                } else {
+                    span.innerText = diffMins + " mins ago";
+                }
+            });
+        }
+        
+        // Update timestamps every 15 seconds
+        setInterval(updateCommentTimes, 15000);
+        updateCommentTimes(); // Run immediately
+
+        // 6. Auto-generate new Live Comments
+        const randomNames = ["Suresh", "Priya", "Amit Verma", "Neha Sharma", "Rohan", "Karan", "Simran", "Vikas Dubey"];
+        const randomColors = ["#6c5ce7", "#00cec9", "#fd79a8", "#e17055", "#00b894", "#0984e3"];
+        const randomTexts = [
+            "Just got my recharge! 🤩", 
+            "Bhai 5G speed aa rahi hai mast ekdum.",
+            "Mera Vi number par success ho gaya.", 
+            "Thanks @king_shivamop and CJP team! Best offer.",
+            "Guys sab log share karo jaldi, offer end hone wala hai.",
+            "Absolutely real guys, go for it.", 
+            "Mera Jio me turant message aaya recharge done.",
+            "I was skeptical but it is 100% genuine.", 
+            "Thanks for the free data."
+        ];
+
+        function autoPostComment() {
+            const randomName = randomNames[Math.floor(Math.random() * randomNames.length)];
+            const randomColor = randomColors[Math.floor(Math.random() * randomColors.length)];
+            const randomText = randomTexts[Math.floor(Math.random() * randomTexts.length)];
+            
+            commentList.insertAdjacentHTML('afterbegin', createCommentHTML(randomName, randomText, randomColor, Date.now()));
+            updateCommentTimes();
+            
+            // Increment Comment Count
+            let countSpan = document.getElementById('comment-count');
+            let currentCount = parseInt(countSpan.innerText.replace(',', ''));
+            countSpan.innerText = (currentCount + 1).toLocaleString();
+
+            // Schedule next comment randomly between 15s to 35s
+            const nextTime = Math.floor(Math.random() * 20000) + 15000;
+            setTimeout(autoPostComment, nextTime);
+        }
+        
+        // Start auto-commenter after 10 seconds
+        setTimeout(autoPostComment, 10000);
+
+        // 7. User Manual Post Comment
+        function postUserComment() {
+            const input = document.getElementById('user-comment');
+            const text = input.value.trim();
+            
+            if(text !== "") {
+                commentList.insertAdjacentHTML('afterbegin', createCommentHTML("You", text, "#2d3436", Date.now()));
+                updateCommentTimes();
+                input.value = ""; 
+                
+                let countSpan = document.getElementById('comment-count');
+                let currentCount = parseInt(countSpan.innerText.replace(',', ''));
+                countSpan.innerText = (currentCount + 1).toLocaleString();
+            } else {
+                alert("Please write something before posting.");
+            }
+        }
+
+        // 8. Native Share
+        function shareWebsite(e) {
+            e.preventDefault();
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Free Recharge by CJP',
+                    text: 'Check out this awesome free recharge portal!',
+                    url: window.location.href
+                }).catch(console.error);
+            } else {
+                alert("Copy this link to share: " + window.location.href);
+            }
+        }
+    </script>
+</body>
+</html>
